@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding: 30px 20px;
+  color: #111827;
+}
+
+.dashboard {
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+}
+
+.gradient-text {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.arrow {
+  font-size: 2.2rem;
+  color: #111827;
+  font-weight: bold;
+  display: inline-block;
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Controles */
+.controls-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+  border: 2px solid #e5e7eb;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.2rem;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+select, input[type="text"] {
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  border: 2px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  font-family: 'Fira Code', monospace;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.95rem;
+}
+
+select:hover, input:hover {
+  border-color: #d1d5db;
+  background: #ffffff;
+}
+
+select:focus, input:focus {
+  outline: none;
+  border-color: #111827;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.12);
+  transform: translateY(-1px);
+}
+
+.path-selector {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.path-selector select {
+  flex: 1;
+  min-width: 130px;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.9rem 1.8rem;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Poppins', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn.primary,
+.btn.success {
+  background: #111827;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Paneles Cliente/Servidor */
+.panels-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 1.8rem;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+  border: 3px solid #111827;
+  transition: all 0.3s ease;
+}
+
+.panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.panel-header h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #111827;
+}
+
+.status {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #111827;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.15);
+  animation: pulse-status 2s ease infinite;
+}
+
+@keyframes pulse-status {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.15);
+  }
+  50% { 
+    transform: scale(1.1);
+    box-shadow: 0 0 0 8px rgba(0,0,0,0.08);
+  }
+}
+
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.action-bubble {
+  padding: 0.8rem 1.2rem;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  width: fit-content;
+  max-width: 85%;
+  font-weight: 500;
+  background: #f9fafb;
+  color: #111827;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.action-bubble.client { 
+  align-self: flex-start;
+}
+
+.action-bubble.server { 
+  align-self: flex-end;
+}
+
+.log {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  color: #6b7280;
+  max-height: 100px;
+  overflow-y: auto;
+  background: #f9fafb;
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.log-line {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.log-line:last-child {
+  border-bottom: none;
+}
+
+/* Estados JSON */
+.states-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem;
+}
+
+.state-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 1.8rem;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+  border: 2px solid #e5e7eb;
+}
+
+.state-card h4 {
+  margin-bottom: 1.2rem;
+  color: #111827;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding-bottom: 0.8rem;
+  border-bottom: 3px solid #111827;
+}
+
+.json {
+  background: #0f172a;
+  padding: 1.2rem;
+  border-radius: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.88rem;
+  color: #e5e7eb;
+  max-height: 450px;
+  overflow: auto;
+  border: 2px solid #020617;
+}
+
+.hidden { 
+  position: absolute; 
+  left: -9999px; 
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .panels-grid, .states-grid { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .controls-grid { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .gradient-text { 
+    font-size: 2rem; 
+  }
+  
+  .header {
+    padding: 1.5rem;
+  }
+}
