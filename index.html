@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sincronización de Datos Cliente–Servidor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <header class="header">
+      <h1>
+        <span class="gradient-text">Sistema bidireccional</span>
+        <span class="arrow">•</span>
+      </h1>
+      <p class="subtitle">Sincronización de Datos Cliente–Servidor</p>
+    </header>
+
+    <div class="controls-card">
+      <div class="controls-grid">
+        <div class="field">
+          <label> Usuario</label>
+          <select id="idSelector" disabled>
+            <option>Cargando usuarios...</option>
+          </select>
+        </div>
+
+        <div class="field path-field">
+          <label for="keySelector"> Campo</label>
+          <div class="path-selector">
+            <select id="keySelector"></select>
+            <div id="nestedSelectors"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label> Editar</label>
+          <select id="editType">
+            <option value="value">Valor</option>
+            <option value="key">Clave</option>
+          </select>
+        </div>
+
+        <div class="field grow">
+          <label id="newValueLabel"> Nuevo valor</label>
+          <input type="text" id="newValue" placeholder="El nuevo valor o clave va aqui..." />
+        </div>
+
+        <div class="field direction-field">
+          <label for="direccion"> Dirección</label>
+          <select id="direccion">
+            <option value="cliente-servidor">Cliente → Servidor</option>
+            <option value="servidor-cliente">Servidor → Cliente</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" onclick="enviarDatos()">
+            <span> Enviar</span>
+          </button>
+          <button class="btn success" onclick="editarJSON()">
+            <span> Aplique  cambio</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panels-grid">
+      <div class="panel client">
+        <div class="panel-header">
+          <h3> CLIENTE</h3>
+          <span class="status"></span>
+        </div>
+        <div class="action-list" id="clienteAcciones"></div>
+        <div class="log" id="clienteLog"></div>
+      </div>
+
+      <div class="panel server">
+        <div class="panel-header">
+          <h3> SERVIDOR</h3>
+          <span class="status"></span>
+        </div>
+        <div class="action-list" id="servidorAcciones"></div>
+        <div class="log" id="servadorLog"></div>
+      </div>
+    </div>
+
+    <div class="states-grid">
+      <div class="state-card">
+        <h4> Estado Cliente</h4>
+        <pre id="estadoCliente" class="json"></pre>
+      </div>
+      <div class="state-card">
+        <h4> Estado Servidor</h4>
+        <pre id="estadoServidor" class="json"></pre>
+      </div>
+    </div>
+  </div>
+
+  
+  <textarea id="jsonInput" class="hidden" title="Almacenamiento JSON (oculto)" placeholder="JSON de trabajo (oculto)" aria-hidden="true"></textarea>
+  <pre id="sendOutput" class="hidden"></pre>
+  <pre id="output" class="hidden"></pre>
+
+ 
+
+  <script src="script.js"></script>
+</body>
+
+ 
+</html>
